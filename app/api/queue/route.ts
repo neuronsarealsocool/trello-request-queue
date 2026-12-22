@@ -7,9 +7,9 @@ async function readBoard(){
 }
 export async function GET(){
  const [live,rows]=await Promise.all([readBoard().catch(()=>null),env.DB!.prepare("SELECT title,card,created FROM requests ORDER BY id DESC LIMIT 200").all()])
- const local=rows.results.filter(r=>!live||!r.card)
+ const local=rows.results.filter(r=>!r.card)
  const queueId=(env as any).TRELLO_LIST_ID||"6b2481e209ce60c0313583e2"
- const lists=live?.lists.map((l:any)=>{
+ const lists=live?.lists.filter((l:any)=>l.id!=="6b29fc05306a25344a09b5f0" && l.name.trim().toLowerCase()!=="build").map((l:any)=>{
   const cards=live.cards.filter((c:any)=>c.idList===l.id).sort((a:any,b:any)=>a.pos-b.pos)
   const items=[]
   let i=0

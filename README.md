@@ -2,7 +2,7 @@
 
 [Open the live queue](https://matt-request-queue-6b24.neuronsarealsocool.chatgpt.site)
 
-A public request form and read-only view of a Trello board. Submissions create cards at the top of Queue/Bugs. The board refreshes every 30 seconds. If Trello is unavailable, requests stay in D1 and appear as site requests. They are not automatically retried.
+A public request form and read-only view of a Trello board. The form appears above the board. Submissions create cards at the top of the request queue. The site excludes the Build list, which remains visible on Trello. During outages only unsynced requests appear. The board refreshes every 30 seconds. If Trello is unavailable, requests stay in D1 and appear as site requests. They are not automatically retried.
 
 ## Local development
 
