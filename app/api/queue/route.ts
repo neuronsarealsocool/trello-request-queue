@@ -1,5 +1,7 @@
 import {env} from "cloudflare:workers"
 const board="https://api.trello.com/1/boards/6b2481e209ce60c0313583c9"
+const hiddenIds=new Set(["6b29fc05306a25344a09b5f0","6b30e1ff8286aa851991543b"])
+const hiddenNames=new Set(["build","designer site studio"])
 async function readBoard(){
  const res=await fetch(board+"?fields=name,shortUrl&lists=open&list_fields=name&cards=open&card_fields=name,idList,shortUrl,pos",{signal:AbortSignal.timeout(4200)})
  if(!res.ok)return null
@@ -9,7 +11,7 @@ export async function GET(){
  const [live,rows]=await Promise.all([readBoard().catch(()=>null),env.DB!.prepare("SELECT title,card,created FROM requests ORDER BY id DESC LIMIT 200").all()])
  const local=rows.results.filter(r=>!r.card)
  const queueId=(env as any).TRELLO_LIST_ID||"6b2481e209ce60c0313583e2"
- const lists=live?.lists.filter((l:any)=>l.id!=="6b29fc05306a25344a09b5f0" && l.name.trim().toLowerCase()!=="build").map((l:any)=>{
+ const lists=live?.lists.filter((l:any)=>!hiddenIds.has(l.id) && !hiddenNames.has(l.name.trim().toLowerCase())).map((l:any)=>{
   const cards=live.cards.filter((c:any)=>c.idList===l.id).sort((a:any,b:any)=>a.pos-b.pos)
   const items=[]
   let i=0
